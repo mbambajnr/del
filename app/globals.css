@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ECO Green & Fresh White Palette */
+  --color-brand-primary: #10B981;
+  /* Eco Green */
+  --color-brand-secondary: #064E3B;
+  /* Deep Forest Green */
+  --color-brand-accent: #34D399;
+  /* Light Emerald */
+
+  /* Backgrounds */
+  --color-background: #FFFFFF;
+  --color-foreground: #064E3B;
+
+  /* Glassmorphism Styles */
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(16, 185, 129, 0.2);
+
+  /* Fonts */
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui;
+}
+
+:root {
+  --background: #FFFFFF;
+  --foreground: #064E3B;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #064E3B;
+    --foreground: #ECFDF5;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #64748b !important;
+  /* Slate-500 for better placeholder visibility */
+}
+
+input,
+textarea,
+select {
+  color: #064E3B !important;
+  /* Always Deep Forest Green text */
+  background-color: #ffffff !important;
+  /* Always Force White background */
+  border: 1px solid #cbd5e1 !important;
+  /* Slate-300 border */
+  color-scheme: light !important;
+  /* Force browser default components to light style */
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #10B981 !important;
+  /* Eco Green focus border */
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1) !important;
+}
+
+/* Glassmorphism Utility */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #10B981 0%, #064E3B 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-eco-gradient {
+  background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+}
