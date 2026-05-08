@@ -1,10 +1,9 @@
 import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
-import { createLead } from '@/lib/actions/leads'
-import Link from 'next/link'
 import InquiryForm from './InquiryForm'
 import Navbar from "@/app/components/Navbar";
 import { Metadata } from 'next'
+import Image from 'next/image'
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
     const supabase = await createClient()
@@ -54,10 +53,11 @@ export default async function ProductDetailsPage({ params }: { params: { slug: s
                     <div className="space-y-6">
                         <div className="aspect-square bg-white rounded-[3rem] overflow-hidden border border-slate-100 shadow-2xl relative group">
                             {product.image_urls?.[0] ? (
-                                <img
+                                <Image
                                     src={product.image_urls[0]}
                                     alt={product.name}
-                                    className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
+                                    fill
+                                    className="object-cover transition-all duration-700 group-hover:scale-105"
                                 />
                             ) : (
                                 <div className="w-full h-full flex items-center justify-center text-9xl grayscale opacity-10">🌬️</div>
@@ -73,8 +73,8 @@ export default async function ProductDetailsPage({ params }: { params: { slug: s
                         {product.image_urls && product.image_urls.length > 1 && (
                             <div className="grid grid-cols-4 gap-4">
                                 {product.image_urls.map((url: string, i: number) => (
-                                    <div key={i} className="aspect-square bg-white rounded-2xl overflow-hidden border border-slate-100 cursor-pointer hover:border-brand-primary transition-all">
-                                        <img src={url} alt={`${product.name} view ${i}`} className="w-full h-full object-cover" />
+                                    <div key={i} className="aspect-square bg-white rounded-2xl overflow-hidden border border-slate-100 cursor-pointer hover:border-brand-primary transition-all relative">
+                                        <Image src={url} alt={`${product.name} view ${i}`} fill className="object-cover" />
                                     </div>
                                 ))}
                             </div>

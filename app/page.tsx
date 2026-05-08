@@ -41,7 +41,7 @@ export default async function Home() {
               </h1>
 
               <p className="text-lg md:text-xl text-slate-600 max-w-xl leading-relaxed font-medium">
-                Engineered in China's leading tech hubs, DEL provides world-class sustainable cooling. Our intelligent systems deliver surgical precision in climate control for modern homes.
+                Engineered in China&apos;s leading tech hubs, DEL provides world-class sustainable cooling. Our intelligent systems deliver surgical precision in climate control for modern homes.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-5 pt-4">
@@ -93,7 +93,7 @@ export default async function Home() {
                 <div className="absolute bottom-8 left-8 right-8 glass-panel rounded-2xl p-6 flex items-center justify-between border-brand-primary/20">
                   <div>
                     <h4 className="font-bold text-brand-secondary uppercase">DEL Inverter V5</h4>
-                    <p className="text-xs text-brand-primary font-bold">China's Leading Cooling Tech</p>
+                    <p className="text-xs text-brand-primary font-bold">China&apos;s Leading Cooling Tech</p>
                   </div>
                   <div className="w-12 h-12 bg-eco-gradient rounded-full flex items-center justify-center text-white font-bold text-sm">
                     PRC
@@ -116,9 +116,9 @@ export default async function Home() {
                 <span className="text-gradient">Cooling Assets.</span>
               </h3>
             </div>
-            <a href="/catalog" className="px-8 py-4 bg-slate-900 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-brand-primary transition-all shadow-xl w-fit">
+            <Link href="/catalog" className="px-8 py-4 bg-slate-900 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-brand-primary transition-all shadow-xl w-fit">
               Explore Full Catalog →
-            </a>
+            </Link>
           </div>
 
           {!products || products.length === 0 ? (
@@ -131,11 +131,11 @@ export default async function Home() {
                 <div key={product.id} className="group cursor-pointer">
                   <div className="aspect-[4/5] bg-slate-50 rounded-[3rem] overflow-hidden border border-slate-100 mb-8 relative shadow-sm group-hover:shadow-2xl group-hover:border-brand-primary/20 transition-all duration-700">
                     {product.image_urls?.[0] ? (
-                      /* eslint-disable-next-line @next/next/no-img-element */
-                      <img
+                      <Image
                         src={product.image_urls[0]}
                         alt={product.name}
-                        className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                        fill
+                        className="object-cover transition-transform duration-1000 group-hover:scale-110"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center opacity-10 grayscale p-20">
@@ -215,7 +215,7 @@ export default async function Home() {
             {[
               {
                 title: "Made in China",
-                desc: "Leveraging the world's most sophisticated logistics and manufacturing ecosystem to bring you premium tech at scale.",
+                desc: "Leveraging the world&apos;s most sophisticated logistics and manufacturing ecosystem to bring you premium tech at scale.",
                 icon: (
                   <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -280,7 +280,7 @@ export default async function Home() {
             <div className="grid md:grid-cols-3 gap-8 w-full pt-12">
               {[
                 { name: "Marcus Chen", country: "Singapore", review: "The precision cooling on the V5 is unmatched. As an architect, the aesthetic fits perfectly with modern minimalist designs.", rating: 5 },
-                { name: "Sarah Mensah", country: "Ghana", review: "Silent Star's support in West Africa is exceptional. The DEL units handle our tropical humidity with ease and efficiency.", rating: 5 },
+                { name: "Sarah Mensah", country: "Ghana", review: "Silent Star&apos;s support in West Africa is exceptional. The DEL units handle our tropical humidity with ease and efficiency.", rating: 5 },
                 { name: "Lars Berg", country: "Norway", review: "A+++ efficiency is real. Our energy bills halved after switching to DEL systems. The Chinese engineering is truly top-tier.", rating: 5 }
               ].map((r, i) => (
                 <div key={i} className="bg-slate-50 p-8 rounded-[2rem] border border-slate-100 text-left space-y-4">
@@ -289,7 +289,7 @@ export default async function Home() {
                       <span key={i} className="text-[#00b67a] text-xs">★</span>
                     ))}
                   </div>
-                  <p className="text-slate-600 font-medium leading-relaxed italic text-sm">"{r.review}"</p>
+                  <p className="text-slate-600 font-medium leading-relaxed italic text-sm">&quot;{r.review}&quot;</p>
                   <div className="pt-4 border-t border-slate-200 flex justify-between items-center">
                     <span className="font-bold text-brand-secondary text-xs uppercase tracking-wider">{r.name}</span>
                     <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{r.country}</span>
@@ -309,7 +309,7 @@ export default async function Home() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16 mb-20">
             <div className="col-span-1 sm:col-span-2 lg:col-span-1">
               <div className="flex items-center gap-3 mb-8">
-                <img src="/dellogo.png" alt="DEL Logo" className="h-20 w-auto object-contain" />
+                <Image src="/dellogo.png" alt="DEL Logo" width={200} height={80} className="h-20 w-auto object-contain" />
               </div>
               <p className="text-slate-400 leading-relaxed font-medium text-sm">
                 Chinese high-tech cooling solutions for a global audience. Experience the synergy of scale and sustainability.

@@ -28,19 +28,19 @@ export default async function ProductsPage({
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
                 <div>
                     <h1 className="text-3xl font-black text-brand-secondary tracking-tight uppercase italic text-gradient leading-none mb-1">Inventory Control</h1>
-                    <p className="text-slate-500 font-medium">Manage DEL's global air conditioning lineup.</p>
+                    <p className="text-slate-500 font-medium">Manage DEL&apos;s global air conditioning lineup.</p>
                 </div>
 
                 <div className="flex flex-col md:flex-row gap-4 flex-1 max-w-2xl lg:justify-end">
                     <Suspense fallback={<div className="h-14 bg-white rounded-2xl animate-pulse w-full max-w-md" />}>
                         <ProductSearch />
                     </Suspense>
-                    <a
+                    <Link
                         href="/dashboard/products/new"
                         className="bg-brand-primary text-white px-8 h-14 rounded-2xl font-black shadow-xl shadow-brand-primary/20 hover:bg-brand-secondary transition-all flex items-center justify-center gap-3 shrink-0"
                     >
                         <span>+</span> New Product
-                    </a>
+                    </Link>
                 </div>
             </div>
 
@@ -48,7 +48,7 @@ export default async function ProductsPage({
                 <div className="bg-slate-50 border-2 border-dashed border-slate-200 rounded-[3rem] p-32 text-center text-slate-400">
                     <div className="text-6xl mb-6">📦</div>
                     <h2 className="text-xl font-bold uppercase tracking-widest mb-2">Warehouse Empty</h2>
-                    <p className="font-medium max-w-xs mx-auto">You haven't added any cooling units to the database yet.</p>
+                    <p className="font-medium max-w-xs mx-auto">You haven&apos;t added any cooling units to the database yet.</p>
                 </div>
             ) : (
                 <div className="grid gap-6">

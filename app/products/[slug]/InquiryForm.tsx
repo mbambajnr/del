@@ -14,8 +14,9 @@ export default function InquiryForm({ productId }: { productId: number }) {
             try {
                 await createLead(formData)
                 setSubmitted(true)
-            } catch (err: any) {
-                setError(err.message || 'Something went wrong. Please try again.')
+            } catch (err: unknown) {
+                const errorMessage = err instanceof Error ? err.message : 'Something went wrong. Please try again.'
+                setError(errorMessage)
             }
         })
     }

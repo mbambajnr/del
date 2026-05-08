@@ -1,6 +1,8 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { logout } from '@/lib/actions/auth'
+import Link from 'next/link'
+import Image from 'next/image'
 
 export default async function DashboardLayout({
     children,
@@ -19,7 +21,7 @@ export default async function DashboardLayout({
             {/* Sidebar */}
             <aside className="w-72 bg-brand-secondary text-white flex flex-col fixed inset-y-0 shadow-2xl z-50">
                 <div className="p-8 flex flex-col gap-4">
-                    <img src="/dellogo.png" alt="DEL Logo" className="h-14 w-auto object-contain self-start" />
+                    <Image src="/dellogo.png" alt="DEL Logo" width={150} height={56} className="h-14 w-auto object-contain self-start" />
                     <span className="text-brand-primary/50 text-xs font-black uppercase tracking-widest">Authorized Administration</span>
                 </div>
 
@@ -32,14 +34,14 @@ export default async function DashboardLayout({
                         { label: 'Leads', icon: '📈', href: '/dashboard/leads' },
                         { label: 'Requests', icon: '🛠️', href: '/dashboard/requests' },
                     ].map((item) => (
-                        <a
+                        <Link
                             key={item.label}
                             href={item.href}
                             className="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition-colors"
                         >
                             <span className="text-xl">{item.icon}</span>
                             {item.label}
-                        </a>
+                        </Link>
                     ))}
                 </nav>
 

@@ -5,7 +5,7 @@ import Link from 'next/link'
 export default async function LeadsPage() {
     const supabase = await createClient()
 
-    const { data: leads, error } = await supabase
+    const { data: leads } = await supabase
         .from('leads')
         .select('*, products(name, model_number)')
         .order('created_at', { ascending: false })
@@ -83,7 +83,7 @@ export default async function LeadsPage() {
 
                                     {lead.message && (
                                         <div className="p-6 bg-slate-50 rounded-3xl border border-slate-100 flex gap-4">
-                                            <span className="text-2xl grayscale opacity-30 italic shrink-0">"</span>
+                                            <span className="text-2xl grayscale opacity-30 italic shrink-0">&quot;</span>
                                             <p className="text-sm text-slate-500 font-medium italic leading-relaxed">
                                                 {lead.message}
                                             </p>

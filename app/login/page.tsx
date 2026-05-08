@@ -1,4 +1,5 @@
 import { login } from '@/lib/actions/auth'
+import Image from 'next/image'
 
 export default function LoginPage({
     searchParams,
@@ -10,7 +11,7 @@ export default function LoginPage({
             <div className="w-full max-w-md">
                 {/* Brand Header */}
                 <div className="flex flex-col items-center gap-6 mb-10 text-center">
-                    <img src="/dellogo.png" alt="DEL Logo" className="h-24 w-auto object-contain" />
+                    <Image src="/dellogo.png" alt="DEL Logo" width={200} height={96} className="h-24 w-auto object-contain" />
                     <span className="bg-brand-primary text-white px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-[0.2em] shadow-lg shadow-brand-primary/20">
                         Authority Portal
                     </span>

@@ -7,12 +7,32 @@ import DocumentUpload from './DocumentUpload'
 import FeaturesInput from './FeaturesInput'
 import SpecsInput from './SpecsInput'
 
+interface Category {
+    id: string;
+    name: string;
+}
+
+interface InitialData {
+    id?: string;
+    name?: string;
+    model_number?: string;
+    category_id?: string;
+    image_urls?: string[];
+    brochure_pdf_url?: string;
+    features?: string[];
+    specifications?: Record<string, string>;
+    capacity_tons?: number;
+    energy_rating?: number;
+    is_inverter?: boolean;
+    description?: string;
+}
+
 export default function ProductForm({
     categories,
     initialData = null
 }: {
-    categories: any[],
-    initialData?: any
+    categories: Category[],
+    initialData?: InitialData | null
 }) {
     const isEdit = !!initialData
     const [imageUrls, setImageUrls] = useState<string[]>(initialData?.image_urls || [])

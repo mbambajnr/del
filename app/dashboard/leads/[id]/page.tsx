@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { format } from 'date-fns'
+import Image from 'next/image'
 
 export default async function LeadDetailsPage({ params }: { params: { id: string } }) {
     const supabase = await createClient()
@@ -98,9 +99,9 @@ export default async function LeadDetailsPage({ params }: { params: { id: string
 
                         {lead.products ? (
                             <div className="space-y-6">
-                                <div className="aspect-[4/3] bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 p-4">
+                                <div className="aspect-[4/3] bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 p-4 relative">
                                     {lead.products.image_urls?.[0] ? (
-                                        <img src={lead.products.image_urls[0]} alt={lead.products.name} className="w-full h-full object-contain" />
+                                        <Image src={lead.products.image_urls[0]} alt={lead.products.name} fill className="object-contain p-4" />
                                     ) : (
                                         <div className="w-full h-full flex items-center justify-center text-4xl opacity-10 grayscale">🌬️</div>
                                     )}

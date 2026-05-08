@@ -13,7 +13,7 @@ export default async function CategoriesPage() {
             <div className="flex justify-between items-center">
                 <div>
                     <h1 className="text-3xl font-black text-brand-secondary tracking-tight uppercase italic">Product Categories</h1>
-                    <p className="text-slate-500 font-medium">Organize DEL's lineup into logical groups.</p>
+                    <p className="text-slate-500 font-medium">Organize DEL&apos;s lineup into logical groups.</p>
                 </div>
             </div>
 

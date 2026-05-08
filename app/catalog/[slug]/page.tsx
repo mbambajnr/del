@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import Image from 'next/image'
 
 export default async function CategoryPage({ params }: { params: { slug: string } }) {
     const supabase = await createClient()
@@ -61,10 +62,11 @@ export default async function CategoryPage({ params }: { params: { slug: string 
                             >
                                 <div className="aspect-[4/5] bg-slate-50 rounded-[3rem] overflow-hidden border border-slate-100 mb-8 relative shadow-sm group-hover:shadow-2xl group-hover:border-brand-primary/20 transition-all duration-700">
                                     {product.image_urls?.[0] ? (
-                                        <img
+                                        <Image
                                             src={product.image_urls[0]}
                                             alt={product.name}
-                                            className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                                            fill
+                                            className="object-cover transition-transform duration-1000 group-hover:scale-110"
                                         />
                                     ) : (
                                         <div className="w-full h-full flex items-center justify-center text-6xl opacity-10 grayscale">🌬️</div>

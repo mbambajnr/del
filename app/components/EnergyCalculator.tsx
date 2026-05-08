@@ -3,19 +3,19 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 
+const insulationFactors = {
+    "High": 500,
+    "Standard": 650,
+    "Extreme": 850
+};
+
 export default function EnergyCalculator() {
     const [sqm, setSqm] = useState(25);
     const [hours, setHours] = useState(8);
-    const [rate, setRate] = useState(0.25);
+    const [rate] = useState(0.25);
     const [mode, setMode] = useState("Residential"); // "Residential" or "Corporate"
     const [insulation, setInsulation] = useState("Standard");
     const [savings, setSavings] = useState({ monthly: 0, yearly: 0, co2: 0 });
-
-    const insulationFactors = {
-        "High": 500,
-        "Standard": 650,
-        "Extreme": 850
-    };
 
     useEffect(() => {
         // High-fidelity calculation model based on thermodynamic standards
@@ -165,7 +165,7 @@ export default function EnergyCalculator() {
                             <span className="text-gradient">{mode === "Corporate" ? "Enterprise ROI." : "Financial ROI."}</span>
                         </h2>
                         <p className="text-lg text-slate-400 font-medium leading-relaxed max-w-xl">
-                            Switching to DEL isn't just a comfort choice—it's a high-yield financial decision. Use our proprietary efficiency engine to estimate your savings.
+                            Switching to DEL isn&apos;t just a comfort choice—it&apos;s a high-yield financial decision. Use our proprietary efficiency engine to estimate your savings.
                         </p>
 
                         <div className="space-y-10 pt-8">
