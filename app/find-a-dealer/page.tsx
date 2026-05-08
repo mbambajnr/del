@@ -2,6 +2,7 @@ import Link from "next/link";
 import Navbar from "@/app/components/Navbar";
 import { createClient } from "@/lib/supabase/server";
 import { Metadata } from 'next'
+import Image from "next/image";
 
 export const metadata: Metadata = {
     title: "Find a Dealer | Authorized DEL Network",
@@ -185,7 +186,7 @@ We deliver our solutions through a wide range of supplies and engineering servic
             {/* Simple Footer */}
             <footer className="py-12 border-t border-slate-100">
                 <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
-                    <img src="/dellogo.png" alt="DEL Logo" className="h-12 w-auto grayscale" />
+                    <Image src="/dellogo.png" alt="DEL Logo" width={100} height={48} className="h-12 w-auto grayscale" />
                     <p className="text-slate-400 text-sm font-medium tracking-wide">
                         © {new Date().getFullYear()} DEL Systems International. Distributor: Silent Star Ltd.
                     </p>

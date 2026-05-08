@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 interface Category {
     id: number | string;
@@ -21,7 +22,7 @@ export default function Navbar({ categories }: NavbarProps) {
             <div className="container mx-auto px-6 h-full flex items-center justify-between">
                 {/* Logo */}
                 <Link href="/" className="flex items-center gap-3">
-                    <img src="/dellogo.png" alt="DEL Logo" className="h-12 md:h-16 w-auto object-contain" />
+                    <Image src="/dellogo.png" alt="DEL Logo" width={150} height={64} className="h-12 md:h-16 w-auto object-contain" />
                 </Link>
 
                 {/* Desktop Links */}
